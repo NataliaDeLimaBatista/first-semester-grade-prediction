@@ -1,0 +1,62 @@
+{
+  "SVR_A_core": {
+    "candidate": 2,
+    "params": {
+      "C": 1,
+      "epsilon": 0.1,
+      "gamma": 0.1
+    },
+    "mean_mae": 0.9407236421709417
+  },
+  "RF_A_core": {
+    "candidate": 9,
+    "params": {
+      "max_depth": 10,
+      "max_features": 0.7,
+      "min_samples_leaf": 10,
+      "n_estimators": 300,
+      "random_state": 42
+    },
+    "mean_mae": 0.9563052657210369
+  },
+  "SVR_B_extended": {
+    "candidate": 2,
+    "params": {
+      "C": 1,
+      "epsilon": 0.1,
+      "gamma": 0.1
+    },
+    "mean_mae": 0.9200665423463625
+  },
+  "RF_B_extended": {
+    "candidate": 15,
+    "params": {
+      "max_depth": null,
+      "max_features": 0.7,
+      "min_samples_leaf": 10,
+      "n_estimators": 300,
+      "random_state": 42
+    },
+    "mean_mae": 0.9389413247063295
+  },
+  "SVR_B_without_admission": {
+    "candidate": 5,
+    "params": {
+      "C": 1,
+      "epsilon": 0.5,
+      "gamma": 0.1
+    },
+    "mean_mae": 0.9307297513448963
+  },
+  "RF_B_without_admission": {
+    "candidate": 15,
+    "params": {
+      "max_depth": null,
+      "max_features": 0.7,
+      "min_samples_leaf": 10,
+      "n_estimators": 300,
+      "random_state": 42
+    },
+    "mean_mae": 0.9523579727702677
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "locked_on": "2026-12-22",
+  "sklearn": "1.10.0",
+  "source_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+  "partitions_sha256": "1ec83897e114577566a9d4093ac920082e7e7f94d20f72066b7d0236caa9cc7a",
+  "experiment_sha256": "353d4acc0e09c3d51f63941dee5e0b41a9abaabce56c8688f4e33a4e67c38bfe",
+  "target": "Curricular units 1st sem (grade)",
+  "features": {
+    "A_core": [
+      "Admission grade",
+      "Course"
+    ],
+    "B_extended": [
+      "Admission grade",
+      "Course",
+      "Previous qualification (grade)",
+      "Previous qualification",
+      "Age at enrollment",
+      "Application mode"
+    ],
+    "B_without_admission": [
+      "Course",
+      "Previous qualification (grade)",
+      "Previous qualification",
+      "Age at enrollment",
+      "Application mode"
+    ]
+  },
+  "primary_feature_set": "B_extended",
+  "models": [
+    "Median",
+    "OLS_A_core",
+    "SVR_A_core",
+    "RF_A_core",
+    "OLS_B_extended",
+    "SVR_B_extended",
+    "RF_B_extended",
+    "OLS_B_without_admission",
+    "SVR_B_without_admission",
+    "RF_B_without_admission"
+  ],
+  "median": {
+    "strategy": "median"
+  },
+  "ols": "LinearRegression",
+  "preprocessing": "Fit inside training. Standardize numeric fields except for RF. One-hot encode categories, dropping first only for OLS. Ignore unknowns.",
+  "selection": "Lowest unweighted mean of five fold MAEs, first candidate on exact ties.",
+  "primary": {
+    "eligibility": "all",
+    "n_fit": 3539,
+    "parameters": {
+      "SVR_A_core": {
+        "C": 100,
+        "epsilon": 0.1,
+        "gamma": 0.01
+      },
+      "RF_A_core": {
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_samples_leaf": 10,
+        "n_estimators": 300,
+        "random_state": 42
+      },
+      "SVR_B_extended": {
+        "C": 100,
+        "epsilon": 0.1,
+        "gamma": 0.01
+      },
+      "RF_B_extended": {
+        "max_depth": 10,
+        "max_features": 0.7,
+        "min_samples_leaf": 2,
+        "n_estimators": 300,
+        "random_state": 42
+      },
+      "SVR_B_without_admission": {
+        "C": 100,
+        "epsilon": 0.1,
+        "gamma": 0.01
+      },
+      "RF_B_without_admission": {
+        "max_depth": 10,
+        "max_features": 0.7,
+        "min_samples_leaf": 2,
+        "n_estimators": 300,
+        "random_state": 42
+      }
+    }
+  },
+  "sensitivity": {
+    "eligibility": "observed grade > 0 in each partition independently",
+    "n_fit": 2945,
+    "parameters": {
+      "SVR_A_core": {
+        "C": 1,
+        "epsilon": 0.1,
+        "gamma": 0.1
+      },
+      "RF_A_core": {
+        "max_depth": 10,
+        "max_features": 0.7,
+        "min_samples_leaf": 10,
+        "n_estimators": 300,
+        "random_state": 42
+      },
+      "SVR_B_extended": {
+        "C": 1,
+        "epsilon": 0.1,
+        "gamma": 0.1
+      },
+      "RF_B_extended": {
+        "max_depth": null,
+        "max_features": 0.7,
+        "min_samples_leaf": 10,
+        "n_estimators": 300,
+        "random_state": 42
+      },
+      "SVR_B_without_admission": {
+        "C": 1,
+        "epsilon": 0.5,
+        "gamma": 0.1
+      },
+      "RF_B_without_admission": {
+        "max_depth": null,
+        "max_features": 0.7,
+        "min_samples_leaf": 10,
+        "n_estimators": 300,
+        "random_state": 42
+      }
+    }
+  },
+  "evaluation": {
+    "held_out_fold": 0,
+    "n_reserved": 885,
+    "clip_predictions": false,
+    "metrics": {
+      "primary": "MAE",
+      "secondary": "RMSE",
+      "units": "grade points"
+    },
+    "baseline_delta": "baseline MAE minus model MAE on set B",
+    "ablation_delta": "reduced MAE minus set B MAE",
+    "intervals": "Paired student bootstrap within program, 10000 draws, seed 42, central 95% percentile intervals for MAE differences, fitted models fixed.",
+    "diagnostics": "By program and recorded grade group. No further tuning."
+  }
+}

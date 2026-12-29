@@ -1,0 +1,34 @@
+check,violations
+"Daytime/evening attendance in {0,1}",0
+"Displaced in {0,1}",0
+"Educational special needs in {0,1}",0
+"Debtor in {0,1}",0
+"Tuition fees up to date in {0,1}",0
+"Gender in {0,1}",0
+"Scholarship holder in {0,1}",0
+"International in {0,1}",0
+Course in UCI code list,0
+Previous qualification in UCI code list,0
+Application mode in UCI code list,0
+"Application order in [0,9]",0
+"Marital status in [1,6]",0
+Positive age in whole years,0
+Published outcome labels,0
+"Admission grade in [0,200]",0
+"Previous qualification (grade) in [0,200]",0
+Curricular units 1st sem (credited) nonnegative integer,0
+Curricular units 1st sem (enrolled) nonnegative integer,0
+Curricular units 1st sem (evaluations) nonnegative integer,0
+Curricular units 1st sem (approved) nonnegative integer,0
+Curricular units 1st sem (without evaluations) nonnegative integer,0
+Curricular units 2nd sem (credited) nonnegative integer,0
+Curricular units 2nd sem (enrolled) nonnegative integer,0
+Curricular units 2nd sem (evaluations) nonnegative integer,0
+Curricular units 2nd sem (approved) nonnegative integer,0
+Curricular units 2nd sem (without evaluations) nonnegative integer,0
+"1st grade in [0,20]",0
+1st approved <= enrolled,0
+1st credited <= enrolled,0
+"2nd grade in [0,20]",0
+2nd approved <= enrolled,0
+2nd credited <= enrolled,0

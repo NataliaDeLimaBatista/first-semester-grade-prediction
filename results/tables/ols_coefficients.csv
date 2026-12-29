@@ -1,0 +1,54 @@
+term,estimate
+intercept,12.087936558788115
+numeric__Admission grade,0.546447053660788
+numeric__Previous qualification (grade),0.006550821823245123
+numeric__Age at enrollment,-0.04492277944326872
+categorical__Course_171,-10.264447702061183
+categorical__Course_8014,0.6221155329968778
+categorical__Course_9003,-0.4586355318015365
+categorical__Course_9070,0.22524406906950567
+categorical__Course_9085,0.26324510399119205
+categorical__Course_9119,-3.028795564328899
+categorical__Course_9130,-1.256458832303859
+categorical__Course_9147,-1.2311341354390106
+categorical__Course_9238,-0.41187196719408004
+categorical__Course_9254,-0.6857764780924269
+categorical__Course_9500,0.8299015109284777
+categorical__Course_9556,-0.36697817597333376
+categorical__Course_9670,0.10473227718726297
+categorical__Course_9773,-0.15315238611643744
+categorical__Course_9853,0.08368306356650557
+categorical__Course_9991,-1.2762860923323047
+categorical__Previous qualification_2,0.08096788272331912
+categorical__Previous qualification_3,1.0857358053618906
+categorical__Previous qualification_4,4.527208550726486
+categorical__Previous qualification_5,-8.716218042963671
+categorical__Previous qualification_6,1.166577273239696
+categorical__Previous qualification_9,-7.139640561535304
+categorical__Previous qualification_10,-4.397728787263882
+categorical__Previous qualification_12,-1.785927458120045
+categorical__Previous qualification_14,1.59688988500444
+categorical__Previous qualification_15,-3.2125371266046194
+categorical__Previous qualification_19,-0.9073377100823197
+categorical__Previous qualification_38,-2.066317134111409
+categorical__Previous qualification_39,0.9859600303859097
+categorical__Previous qualification_40,3.3461809000847347
+categorical__Previous qualification_42,-2.0558563063444826
+categorical__Previous qualification_43,6.509185025872656
+categorical__Application mode_2,0.7216517258769196
+categorical__Application mode_5,-0.7833258865721475
+categorical__Application mode_7,-4.601569180410557
+categorical__Application mode_10,-1.3160110200263553
+categorical__Application mode_15,0.32590830986250907
+categorical__Application mode_16,1.3727212278703385
+categorical__Application mode_17,-0.2916388706440669
+categorical__Application mode_18,-1.5941602726133137
+categorical__Application mode_26,0.9291670501542852
+categorical__Application mode_27,0.8470547705505695
+categorical__Application mode_39,-2.44417617957296
+categorical__Application mode_42,-0.8822092986518726
+categorical__Application mode_43,-1.2287278809639377
+categorical__Application mode_44,-1.5039260237411556
+categorical__Application mode_51,0.065642460927128
+categorical__Application mode_53,2.974698744967457
+categorical__Application mode_57,3.7130525192527974

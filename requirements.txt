@@ -1,0 +1,10 @@
+# Direct dependencies. Exact tested environment in requirements-lock.txt.
+numpy
+pandas
+scikit-learn
+matplotlib>=3.10
+seaborn
+jupyterlab
+ipykernel
+nbconvert
+nbformat

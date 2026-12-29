@@ -1,0 +1,22 @@
+{
+  "SVR_B_without_admission": {
+    "candidate": 13,
+    "params": {
+      "C": 100,
+      "epsilon": 0.1,
+      "gamma": 0.01
+    },
+    "mean_mae": 2.3913152022072772
+  },
+  "RF_B_without_admission": {
+    "candidate": 7,
+    "params": {
+      "max_depth": 10,
+      "max_features": 0.7,
+      "min_samples_leaf": 2,
+      "n_estimators": 300,
+      "random_state": 42
+    },
+    "mean_mae": 2.7884347340327116
+  }
+}

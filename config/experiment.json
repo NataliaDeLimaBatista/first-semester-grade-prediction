@@ -1,0 +1,31 @@
+{
+  "status": "development_complete_choices_frozen_holdout_reserved",
+  "proposal_revision": "2026-12-11",
+  "data_file": "data/raw/uci_student_academic_success.csv",
+  "delimiter": ";",
+  "strip_column_whitespace": true,
+  "target": "Curricular units 1st sem (grade)",
+  "feature_sets": {
+    "A_core": ["Admission grade", "Course"],
+    "B_extended": ["Admission grade", "Course", "Previous qualification (grade)", "Previous qualification", "Age at enrollment", "Application mode"],
+    "B_without_admission": ["Course", "Previous qualification (grade)", "Previous qualification", "Age at enrollment", "Application mode"]
+  },
+  "categorical_features": ["Course", "Previous qualification", "Application mode"],
+  "numeric_features": ["Admission grade", "Previous qualification (grade)", "Age at enrollment"],
+  "exclude_original_target": true,
+  "exclude_semester_academic_predictors": true,
+  "split": {"test_size": 0.2, "random_state": 42, "stratify_by": "Course"},
+  "cross_validation": {"n_splits": 5, "shuffle": true, "random_state": 42, "within_training_only": true, "stratify_by": "Course"},
+  "metrics": {"primary": "MAE", "secondary": "RMSE", "units": "grade points"},
+  "models": {
+    "median_baseline": {"strategy": "median"},
+    "ols_baseline": {},
+    "svr_rbf": {"C": [1, 10, 100], "epsilon": [0.1, 0.5], "gamma": [0.01, 0.1, 1]},
+    "random_forest": {"n_estimators": 300, "max_depth": [5, 10, null], "min_samples_leaf": [2, 5, 10], "max_features": [0.7, 1.0], "random_state": 42}
+  },
+  "zero_outcomes": {
+    "primary": "retain_as_recorded",
+    "sensitivity": "positive_outcomes_only_reusing_outer_partitions",
+    "interpretation": "A selected population; report sample sizes and errors separately."
+  }
+}

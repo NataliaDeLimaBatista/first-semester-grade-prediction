@@ -1,0 +1,38 @@
+# Local environment and credentials
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python, notebooks, editors, and OS files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+.idea/
+.vscode/
+
+# Generated or machine-specific files
+data/processed/*
+!data/processed/README.md
+results/tmp/
+*.joblib
+*.pkl
+*.pickle
+*.log
+
+# LaTeX intermediates (source and final PDF stay tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc

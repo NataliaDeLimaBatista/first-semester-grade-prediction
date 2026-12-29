@@ -1,0 +1,38 @@
+{
+  "rows": 4424,
+  "columns": 37,
+  "empty_cells": 0,
+  "exact_duplicate_rows": 0,
+  "target_counts": {
+    "Dropout": 1421,
+    "Graduate": 2209,
+    "Enrolled": 794
+  },
+  "grade_zero": 718,
+  "grade_positive": 3706,
+  "grade_zero_and_no_approved": 718,
+  "grade_positive_and_no_approved": 0,
+  "grade_zero_and_some_approved": 0,
+  "grade_positive_min": 9.8,
+  "grade_max": 18.875,
+  "course_counts": {
+    "171": 215,
+    "9254": 252,
+    "9070": 226,
+    "9773": 331,
+    "8014": 215,
+    "9991": 268,
+    "9500": 766,
+    "9238": 355,
+    "9670": 268,
+    "9853": 192,
+    "9085": 337,
+    "9130": 141,
+    "9556": 86,
+    "9147": 380,
+    "9003": 210,
+    "33": 12,
+    "9119": 170
+  },
+  "sha256_csv": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae"
+}

@@ -15,7 +15,11 @@ This study evaluates whether nonlinear regression improves predictions of record
 - The additional predictive value of admission grade was small: approximately 0.01 grade points in MAE, with all three paired confidence intervals including zero.
 - Recorded zeros and program-specific error patterns matter: a lower average error does not guarantee accurate predictions for every student.
 
-![Distribution of recorded grades in the development sample](reports/figures/distributions.png)
+<p align="center">
+  <img src="reports/readme_figures/01-distributions.png" alt="Development distribution of recorded grades and age at enrollment" width="960">
+</p>
+<p align="center"><em>Development sample (n = 3,539). Grade histogram uses 0.5-point bins; age is counted in whole years. Recorded zeros and the upper IQR threshold are highlighted; observations were retained.</em></p>
+
 
 ## Study design
 
@@ -30,14 +34,30 @@ This study evaluates whether nonlinear regression improves predictions of record
 
 I [fixed model choices on December 22](config/model_lock.json) after five-fold validation on 3,539 students. The table shows the final evaluation on 885 different students from the same 17 programs. Each student has equal weight. Grades range from 0 to 20.
 
-| Method | MAE | RMSE | Within 1 point | Over 10 points off |
-| --- | ---: | ---: | ---: | ---: |
-| Training median | 2.636 | 4.772 | 426 | 124 |
-| Linear regression B | 2.629 | **3.967** | 307 | 41 |
-| RBF SVR B | **2.110** | 4.082 | 508 | 92 |
-| Random forest B | 2.683 | 4.004 | 316 | 46 |
+<table align="center">
+  <thead>
+    <tr><th align="center">Method</th><th align="center">MAE</th><th align="center">RMSE</th><th align="center">Within 1 point</th><th align="center">Over 10 points off</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center">Training median</td><td align="center">2.636</td><td align="center">4.772</td><td align="center">426</td><td align="center">124</td></tr>
+    <tr><td align="center">Linear regression B</td><td align="center">2.629</td><td align="center"><strong>3.967</strong></td><td align="center">307</td><td align="center">41</td></tr>
+    <tr><td align="center">RBF SVR B</td><td align="center"><strong>2.110</strong></td><td align="center">4.082</td><td align="center">508</td><td align="center">92</td></tr>
+    <tr><td align="center">Random forest B</td><td align="center">2.683</td><td align="center">4.004</td><td align="center">316</td><td align="center">46</td></tr>
+  </tbody>
+</table>
+
+
+<p align="center">
+  <img src="reports/readme_figures/02-test-performance.png" alt="Final test MAE and RMSE for the four models" width="960">
+</p>
+<p align="center"><em>Final test (n = 885). Lower is better for both metrics; SVR leads in MAE, OLS in RMSE.</em></p>
 
 SVR reduced MAE by 0.519 points compared with linear regression (paired 95% interval 0.427 to 0.608). Of its 92 errors above ten points, 83 involved recorded zeros. The other nine were positive grades in program 171. This exploratory finding requires confirmation in another cohort. The forest had slightly higher MAE than either baseline. Both paired intervals comparing the forest with the baselines include zero.
+
+<p align="center">
+  <img src="reports/readme_figures/03-error-profile.png" alt="Number of students with prediction errors within one point or above ten points" width="960">
+</p>
+<p align="center"><em>Extreme errors matter: SVR has the most predictions within one point, but more large misses than OLS.</em></p>
 
 An [exploratory program analysis](results/tables/program_influence.csv) kept all predictions fixed and omitted one program at a time from the average. SVR's advantage over OLS ranged from 0.464 to 0.546 points. Omitting program 171 reduced the improvement over the median from 0.526 to 0.190. The full sample of 885 remains the primary result. See the conclusions on page 11 of the report.
 
@@ -54,18 +74,24 @@ The course report, its LaTeX sources, and presentation slides are maintained sep
 - [Analysis notebook](notebooks/01_audit_and_baselines.ipynb). An HTML copy can be generated using the instructions below.
 - [Full data dictionary](results/tables/data_dictionary.csv) and [fold results](results/tables/cv_folds.csv)
 
-| Development specification | Mean MAE | Mean RMSE |
-| --- | ---: | ---: |   
-| Training median | 3.000 | 5.195 |
-| OLS A, admission grade and program | 2.895 | 4.353 |
-| RBF SVR A | 2.422 | 4.567 |
-| Random forest A | 2.919 | 4.382 |
-| OLS B, six enrollment predictors | 2.806 | 4.243 |
-| RBF SVR B | 2.381 | 4.452 |
-| Random forest B | 2.796 | 4.244 |
-| OLS B without admission grade | 2.819 | 4.260 |
-| RBF SVR B without admission grade | 2.391 | 4.463 |
-| Random forest B without admission grade | 2.788 | 4.248 |
+<table align="center">
+  <thead>
+    <tr><th align="center">Development specification</th><th align="center">Mean MAE</th><th align="center">Mean RMSE</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center">Training median</td><td align="center">3.000</td><td align="center">5.195</td></tr>
+    <tr><td align="center">OLS A, admission grade and program</td><td align="center">2.895</td><td align="center">4.353</td></tr>
+    <tr><td align="center">RBF SVR A</td><td align="center">2.422</td><td align="center">4.567</td></tr>
+    <tr><td align="center">Random forest A</td><td align="center">2.919</td><td align="center">4.382</td></tr>
+    <tr><td align="center">OLS B, six enrollment predictors</td><td align="center">2.806</td><td align="center">4.243</td></tr>
+    <tr><td align="center">RBF SVR B</td><td align="center">2.381</td><td align="center">4.452</td></tr>
+    <tr><td align="center">Random forest B</td><td align="center">2.796</td><td align="center">4.244</td></tr>
+    <tr><td align="center">OLS B without admission grade</td><td align="center">2.819</td><td align="center">4.260</td></tr>
+    <tr><td align="center">RBF SVR B without admission grade</td><td align="center">2.391</td><td align="center">4.463</td></tr>
+    <tr><td align="center">Random forest B without admission grade</td><td align="center">2.788</td><td align="center">4.248</td></tr>
+  </tbody>
+</table>
+
 
 Each metric is an unweighted average of five validation-fold scores in grade points. A student's outcome appears in only one validation fold. SVR B had the lowest validation MAE, while OLS B had the lowest RMSE. The same five folds were used for model selection, so selected scores may be optimistic.
 
@@ -75,12 +101,23 @@ Removing only admission grade changed mean validation MAE by +0.0134, +0.0108 an
 
 I scored the same 2,945 positive validation grades in their original folds. The first column below retains zeros during training. The other two use only positive fitting grades. The middle column holds the original hyperparameters fixed to help explain the difference.
 
-| Method | Original MAE on positives | Positive refit, fixed settings | Positive refit, selected settings |
-| --- | ---: | ---: | ---: |
-| Median | 1.128 | 1.093 | 1.093 |
-| OLS B | 1.786 | 0.942 | 0.942 |
-| RBF SVR B | 1.099 | 0.926 | 0.920 |
-| Random forest B | 1.784 | 0.943 | 0.939 |
+<table align="center">
+  <thead>
+    <tr><th align="center">Method</th><th align="center">Original MAE on positives</th><th align="center">Positive refit, fixed settings</th><th align="center">Positive refit, selected settings</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center">Median</td><td align="center">1.128</td><td align="center">1.093</td><td align="center">1.093</td></tr>
+    <tr><td align="center">OLS B</td><td align="center">1.786</td><td align="center">0.942</td><td align="center">0.942</td></tr>
+    <tr><td align="center">RBF SVR B</td><td align="center">1.099</td><td align="center">0.926</td><td align="center">0.920</td></tr>
+    <tr><td align="center">Random forest B</td><td align="center">1.784</td><td align="center">0.943</td><td align="center">0.939</td></tr>
+  </tbody>
+</table>
+
+
+<p align="center">
+  <img src="reports/readme_figures/04-positive-sensitivity.png" alt="MAE of models before and after refitting on positive grades" width="960">
+</p>
+<p align="center"><em>Development sensitivity analysis: identical 2,945 positive validation outcomes, with different training populations and settings.</em></p>
 
 The gap between OLS and SVR shrank from 0.686 to 0.022 grade points, computed before rounding. OLS and the forest initially underestimated positive grades by roughly 1.56 points on average. The mean signed errors moved close to zero after refitting. Positive grades define a group that can only be identified after the semester. The main forecast retains all students.
 
@@ -96,17 +133,31 @@ The study concerns overall recorded semester performance in Portugal.
 
 ## Repository layout
 
-| Location | Purpose |
-| --- | --- |
-| `src/` | Data auditing, preprocessing, model training, evaluation, and figures |
-| `config/` | Experiment settings, fixed data partitions, and model lock |
-| `data/` | Original dataset, data documentation, and audit outputs |
-| `notebooks/` | Notebook for exploring the data and baseline models |
-| `results/` | Results tables and evaluation diagnostics |
-| `tests/` | Automated checks |
-| `requirements.txt` | Direct Python dependencies |
-| `requirements-lock.txt` | Pinned dependency versions for reproduction |
-| `.gitignore` | Files and folders excluded from version control |
+<table align="center">
+  <thead>
+    <tr><th align="center">Location</th><th align="center">Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><code>src/</code></td><td align="center">Data auditing, preprocessing, model training, evaluation, and figures</td></tr>
+    <tr><td align="center"><code>config/</code></td><td align="center">Experiment settings, fixed data partitions, and model lock</td></tr>
+    <tr><td align="center"><code>data/</code></td><td align="center">Original dataset, data documentation, and audit outputs</td></tr>
+    <tr><td align="center"><code>notebooks/</code></td><td align="center">Notebook for exploring the data and baseline models</td></tr>
+    <tr><td align="center"><code>results/</code></td><td align="center">Results tables and evaluation diagnostics</td></tr>
+    <tr><td align="center"><code>tests/</code></td><td align="center">Automated checks</td></tr>
+    <tr><td align="center"><code>requirements.txt</code></td><td align="center">Direct Python dependencies</td></tr>
+    <tr><td align="center"><code>requirements-lock.txt</code></td><td align="center">Pinned dependency versions for reproduction</td></tr>
+    <tr><td align="center"><code>.gitignore</code></td><td align="center">Files and folders excluded from version control</td></tr>
+  </tbody>
+</table>
+
+
+## Visualizations
+
+The dark-theme README figures are generated from the existing frozen data partitions and reported result summaries. They are separate from the original report figures and do not change the experiment or retrain any model.
+
+```bash
+python -m src.readme_visuals
+```
 
 ## Reproduce the analysis
 
@@ -174,4 +225,3 @@ Data descriptor: Realinho et al. (2022),
 The original software code in this repository is licensed under the [MIT License](LICENSE). The UCI dataset remains under CC BY 4.0, as described above; third-party materials retain their respective licenses.
 
 This is an independent academic course project and a foundation for further research, not a peer-reviewed publication or an official publication of Fudan University. Before practical use, the meaning of recorded zeros should be confirmed with the institution and the models evaluated on a later independent cohort. Predictions should support human judgment rather than determine individual student decisions.
-
